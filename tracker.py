@@ -21,14 +21,34 @@ def mark_done(wanted):
               return
     print("not found")
          
+def ask_for_assignment():
+    name = input("Enter assignment name: ")
+    date = input("Enter assignment date: ")
+    done = input("Is the assignment done? (y/n): ")
+    if done.lower() == "y":
+         done = True
+    else:
+            done = False
+    #done = True if done.lower() == 'y' else False
+    return Assignment(name, date, done)
+
+while True:
+     choice = input("1) to put in a assignment  2) to show assignments 3) to mark done  4) Quit: ")
+     if choice == "1":
+          a1 = ask_for_assignment()
+          add_assignment(a1)
+
+     elif choice == "2":
+          show_assignments()
+
+     elif choice == "3":
+          mark = input("type exact assignment name: ")
+          mark_done(mark)
+
+     elif choice == "4":
+          break
+     else:
+          print("Not an option")
 
 
-Assignment_1 = Assignment("Math", "10/30/2026", True)
-Assignment_2 = Assignment("Science", "10/20/2026", False)
 
-add_assignment(Assignment_1)
-add_assignment(Assignment_2)
-show_assignments()
-mark_done("Science")
-mark_done("History")
-show_assignments()
